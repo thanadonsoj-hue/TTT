@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Movie World</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar">
+
+<div class="logo">
+<span class="spu">SPU</span> <span class="sit">SIT</span>
+</div>
+
+<div class="menu-toggle">☰</div>
+
+<ul class="menu">
+
+<li class="dropdown">
+ภาพยนตร์
+<ul class="dropdown-menu">
+<li>ล้วงลับเวทีลวง</li>
+<li>เซลล์ขยันพันธุ์เดือด</li>
+<li>Gundam Seed Freedom Special Edition</li>
+</ul>
+</li>
+
+<li><a href="#">เกี่ยวกับเรา</a></li>
+<li><a href="#contact">ติดต่อเรา</a></li>
+
+</ul>
+
+</nav>
+
+<!-- Banner -->
+
+<section class="banner">
+
+<div class="banner-text">
+<h1>สัมผัสโลกของภาพยนตร์สุดมันส์</h1>
+<p>รวมภาพยนตร์สุดมันส์ แอคชั่น ดราม่า และไซไฟ</p>
+</div>
+
+</section>
+
+<!-- Movie Section -->
+
+<section class="movies">
+
+<h2 class="movie-title">ภาพยนตร์แนะนำ</h2>
+
+<div class="movie-container">
+
+<div class="movie-card">
+<img src="https://images.unsplash.com/photo-1517602302552-471fe67acf66">
+<h3>Gundam Seed Freedom</h3>
+<button onclick="openModal('gundam')">ดูรายละเอียด</button>
+</div>
+
+<div class="movie-card">
+<img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b">
+<h3>ล้วงลับเวทีลวง</h3>
+<button onclick="openModal('mystery')">ดูรายละเอียด</button>
+</div>
+
+<div class="movie-card">
+<img src="https://images.unsplash.com/photo-1505685296765-3a2736de412f">
+<h3>เซลล์ขยันพันธุ์เดือด</h3>
+<button onclick="openModal('cells')">ดูรายละเอียด</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- Contact Section -->
+
+<section id="contact" class="contact">
+
+<h2>ติดต่อเรา</h2>
+
+<form class="contact-form">
+
+<input type="text" placeholder="ชื่อ - นามสกุล" required>
+
+<input type="email" placeholder="อีเมล" required>
+
+<textarea placeholder="ข้อความ" rows="5" required></textarea>
+
+<button type="submit">ส่งข้อมูล</button>
+
+</form>
+
+</section>
+
+<!-- Footer -->
+
+<footer class="footer">
+
+<p>© 2025 Movie By 68053970</p>
+
+<div class="social">
+
+<a href="#">
+<img src="https://cdn-icons-png.flaticon.com/512/124/124010.png">
+</a>
+
+<a href="#">
+<img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png">
+</a>
+
+<a href="#">
+<img src="https://cdn-icons-png.flaticon.com/512/124/124027.png">
+</a>
+
+</div>
+
+</footer>
+
+<!-- Modal -->
+
+<div id="movieModal" class="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">×</span>
+
+<img id="modalImg">
+
+<h2 id="modalTitle"></h2>
+
+<p><b>ผู้กำกับ:</b> <span id="modalDirector"></span></p>
+<p><b>นักแสดงนำ:</b> <span id="modalActor"></span></p>
+
+<p id="modalStory"></p>
+
+</div>
+
+</div>
+
+<script>
+
+function openModal(movie){
+
+let data = {
+
+gundam:{
+title:"Gundam Seed Freedom Special Edition",
+director:"Joe Doe",
+actor:"Jane Doe, Jack Smith",
+story:"เรื่องราวการต่อสู้ของ Gundam เพื่อปกป้องโลกจากสงครามครั้งใหม่",
+img:"https://images.unsplash.com/photo-1517602302552-471fe67acf66"
+},
+
+mystery:{
+title:"ล้วงลับเวทีลวง",
+director:"Somchai Studio",
+actor:"Actor A, Actor B",
+story:"เบื้องหลังวงการบันเทิงที่เต็มไปด้วยปริศนาและความลับ",
+img:"https://images.unsplash.com/photo-1542204165-65bf26472b9b"
+},
+
+cells:{
+title:"เซลล์ขยันพันธุ์เดือด",
+director:"Anime Studio",
+actor:"Red Cell, White Cell",
+story:"เรื่องราวการต่อสู้ของเซลล์ในร่างกายกับเชื้อโรค",
+img:"https://images.unsplash.com/photo-1505685296765-3a2736de412f"
+}
+
+};
+
+document.getElementById("modalTitle").innerText = data[movie].title;
+document.getElementById("modalDirector").innerText = data[movie].director;
+document.getElementById("modalActor").innerText = data[movie].actor;
+document.getElementById("modalStory").innerText = data[movie].story;
+document.getElementById("modalImg").src = data[movie].img;
+
+document.getElementById("movieModal").style.display = "flex";
+
+}
+
+function closeModal(){
+document.getElementById("movieModal").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>

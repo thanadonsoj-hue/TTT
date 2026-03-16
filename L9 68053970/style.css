@@ -1,0 +1,338 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:sans-serif;
+}
+
+/* Navbar */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 60px;
+background:#5a3a3a;
+color:white;
+position:relative;
+width:100%;
+z-index:10;
+}
+
+.logo{
+font-size:20px;
+font-weight:bold;
+}
+
+.spu{
+color:black;
+}
+
+.sit{
+color:#ff4fa3;
+}
+
+/* Menu */
+
+.menu{
+list-style:none;
+display:flex;
+gap:30px;
+margin-left:auto;
+margin-right:50px;
+}
+
+.menu li{
+position:relative;
+cursor:pointer;
+}
+
+/* Dropdown */
+
+.dropdown-menu{
+display:none;
+position:absolute;
+top:35px;
+background:white;
+color:black;
+list-style:none;
+width:230px;
+border-radius:5px;
+box-shadow:0 5px 10px rgba(0,0,0,0.3);
+}
+
+.dropdown-menu li{
+padding:10px;
+}
+
+.dropdown:hover .dropdown-menu{
+display:block;
+}
+
+/* ลูกศร dropdown */
+
+.dropdown::after{
+content:" ▼";
+font-size:12px;
+margin-left:5px;
+}
+
+/* Hamburger */
+
+.menu-toggle{
+display:block;
+font-size:28px;
+cursor:pointer;
+position:absolute;
+right:20px;
+}
+
+/* Banner */
+
+.banner{
+height:600px;
+background-image:url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+position:relative;
+}
+
+.banner::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+}
+
+.banner-text{
+position:relative;
+z-index:2;
+}
+
+.banner-text h1{
+font-size:48px;
+margin-bottom:10px;
+}
+
+.banner-text p{
+font-size:20px;
+}
+
+/* Responsive */
+
+@media (max-width:768px){
+
+.menu{
+display:none;
+flex-direction:column;
+background:#5a3a3a;
+position:absolute;
+top:60px;
+right:0;
+width:200px;
+padding:20px;
+}
+
+.menu.active{
+display:flex;
+}
+
+}
+
+/* Movie Section */
+
+.movies{
+padding:80px;
+text-align:center;
+background:#f5f5f5;
+}
+
+.movie-title{
+font-size:32px;
+margin-bottom:40px;
+}
+
+/* Container */
+
+.movie-container{
+display:flex;
+justify-content:center;
+gap:50px;
+flex-wrap:wrap;
+}
+
+/* Card */
+
+.movie-card{
+width:320px;
+background:white;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+overflow:hidden;
+transition:0.3s;
+}
+
+.movie-card:hover{
+transform:scale(1.08);
+}
+
+/* Image */
+
+.movie-card img{
+width:100%;
+height:400px;
+object-fit:cover;
+}
+
+/* Title */
+
+.movie-card h3{
+padding:15px;
+font-size:20px;
+}
+
+/* Button */
+
+.movie-card button{
+margin-bottom:20px;
+padding:10px 20px;
+background:#1e5fbf;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+/* Modal */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+padding:25px;
+width:400px;
+border-radius:10px;
+position:relative;
+text-align:left;
+}
+
+.modal-content img{
+width:100%;
+margin-bottom:15px;
+border-radius:6px;
+}
+
+.close{
+position:absolute;
+top:10px;
+right:15px;
+font-size:24px;
+cursor:pointer;
+}
+/* Contact Section */
+
+.contact{
+padding:80px;
+text-align:center;
+background:#ffffff;
+}
+
+.contact h2{
+font-size:32px;
+margin-bottom:30px;
+}
+
+.contact-form{
+width:400px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.contact-form input,
+.contact-form textarea{
+padding:12px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:16px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+outline:none;
+border-color:#1e5fbf;
+}
+
+.contact-form button{
+padding:12px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.contact-form button:hover{
+background:#218838;
+}
+
+/* Footer */
+
+.footer{
+background:#1f1f1f;
+color:white;
+text-align:center;
+padding:30px 20px;
+}
+
+.footer p{
+margin-bottom:15px;
+font-size:16px;
+}
+
+.social{
+display:flex;
+justify-content:center;
+gap:15px;
+}
+
+.social img{
+width:35px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.social img:hover{
+transform:scale(1.2);
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+}
+
+html{
+scroll-behavior:smooth;
+}
